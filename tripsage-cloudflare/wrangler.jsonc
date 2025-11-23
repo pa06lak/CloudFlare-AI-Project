@@ -35,6 +35,9 @@
 	],
 	"observability": {
 		"enabled": true
+	},
+	"dev": {
+		"remote": false
 	}
 	/**
 	 * Smart Placement
