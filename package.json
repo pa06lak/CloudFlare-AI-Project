@@ -1,0 +1,28 @@
+{
+  "name": "cloudflare-ai-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:worker dev:client",
+    "dev:worker": "wrangler dev --persist-to=./data",
+    "dev:client": "esbuild src/main.tsx --bundle --outfile=public/app.js --sourcemap --watch --loader:.css=css --loader:.tsx=tsx --loader:.ts=ts --jsx=automatic --define:process.env.NODE_ENV=\\\"development\\\"",
+    "build": "tsc --noEmit && esbuild src/main.tsx --bundle --outfile=public/app.js --minify --loader:.css=css --loader:.tsx=tsx --loader:.ts=ts --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "dependencies": {
+    "agents": "^0.2.20",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241018.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.24.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.94.0"
+  }
+}
